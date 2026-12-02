@@ -1,0 +1,14 @@
+services:
+  list-manager:
+    build: .
+    container_name: list-manager
+    restart: unless-stopped
+
+    ports:
+      - "8085:5000"
+
+    environment:
+      TZ: America/Los_Angeles
+
+    volumes:
+      - ./data:/app/data
