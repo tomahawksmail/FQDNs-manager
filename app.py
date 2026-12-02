@@ -147,4 +147,4 @@ if os.getenv('LIST_MONITOR', 'false').lower() == 'true':
     threading.Thread(target=monitor, daemon=True, name='list-monitor').start()
 
 if __name__ == '__main__':
-    app.run(host=HOST, port=int(os.getenv('FLASK_PORT', '8080')), debug=True)
+    app.run(host="0.0.0.0", port='5000', debug=False, threaded=True)
