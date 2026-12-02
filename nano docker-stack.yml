@@ -1,0 +1,34 @@
+version: "3.8"
+
+services:
+  fqdns-manager:
+    image: fqdns-manager:latest
+
+    ports:
+      - "8085:5000"
+
+    environment:
+      TZ: America/Los_Angeles
+
+    deploy:
+      mode: replicated
+      replicas: 1
+
+      placement:
+        constraints:
+          - node.hostname == masterswarm
+
+      restart_policy:
+        condition: any
+        delay: 5s
+
+      update_config:
+        parallelism: 1
+        order: stop-first
+
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+        reservations:
+          memory: 64M
